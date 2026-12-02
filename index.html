@@ -1,0 +1,854 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="FitOptimizer: genera rutinas de entrenamiento según tu tiempo, objetivo y equipamiento.">
+
+    <title>FitOptimizer | Tu entrenamiento optimizado</title>
+
+    <link rel="icon" type="image/svg+xml" href="img/logo.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+    <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+    <meta name="theme-color" content="#080d16">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- ==========================================
+         ENCABEZADO
+    =========================================== -->
+
+    <header class="topbar">
+
+        <a class="brand" href="#" id="brandHome" aria-label="Ir al inicio">
+            <svg class="brand-mark" width="32" height="32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#0f1a28"/><polyline points="22,54 44,40 62,48 92,26" fill="none" stroke="#b7f36b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="26" r="9" fill="#b7f36b"/><g fill="#f2f6fb"><rect x="22" y="66" width="12" height="30" rx="4"/><rect x="86" y="66" width="12" height="30" rx="4"/><rect x="34" y="77" width="52" height="8" rx="3"/></g></svg>
+            <span>Fit<span class="brand-accent">Optimizer</span></span>
+        </a>
+
+        <span class="topbar-tag">
+            <span class="status-dot"></span>
+            ENTRENAMIENTO INTELIGENTE
+        </span>
+
+    </header>
+
+
+    <main>
+
+        <!-- ==========================================
+             PANTALLA DE INICIO
+        =========================================== -->
+
+        <section id="homeScreen" class="screen home-hero active">
+
+            <div
+                class="home-photo"
+                role="img"
+                aria-label="Un hombre y una mujer haciendo flexiones sobre colchonetas en el living de su casa"
+            ></div>
+
+            <div class="home-overlay" aria-hidden="true"></div>
+
+            <div class="home-content">
+
+                <div class="eyebrow">
+                    <span class="eyebrow-line"></span>
+                    ENTRENA EN CASA
+                </div>
+
+                <h1>
+                    Tu casa.<br>
+                    Tu tiempo.<br>
+                    <span class="gradient-text">Tu mejor rutina.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Rutinas para entrenar en casa, adaptadas a tu tiempo,
+                    a lo que tienes a mano y a cómo se siente tu cuerpo hoy.
+                </p>
+
+                <button class="btn btn-primary btn-large" id="startBtn">
+                    Crear mi rutina <span aria-hidden="true">→</span>
+                </button>
+
+                <ul class="home-perks">
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/></svg>
+                        Sin gimnasio
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 3h5"/></svg>
+                        De 15 a 60 min
+                    </li>
+                    <li>
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M3.5 9v6M6 7.5v9M18 7.5v9M20.5 9v6"/></svg>
+                        Con o sin equipo
+                    </li>
+                </ul>
+
+            </div>
+
+            <small class="photo-credit">
+                Foto: Kampus Production en
+                <a href="https://www.pexels.com/photo/a-man-and-woman-working-out-together-8173428/" target="_blank" rel="noopener">Pexels</a>
+            </small>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             CONFIGURACIÓN DEL ENTRENAMIENTO
+        =========================================== -->
+
+        <section id="setupScreen" class="screen content-screen">
+
+            <div class="section-heading">
+
+                <button class="back-button" id="backHome" type="button" aria-label="Volver">
+                    ←
+                </button>
+
+                <div>
+                    <div class="eyebrow" id="wizardEyebrow">CONFIGURACIÓN / PASO 1 DE 4</div>
+                    <h2 id="wizardTitle">Tu sesión</h2>
+                    <p id="wizardSubtitle">Define el tiempo, el objetivo y tu nivel.</p>
+                </div>
+
+            </div>
+
+
+            <!-- ==================================
+                 INDICADOR DE PASOS
+            =================================== -->
+
+            <nav class="wizard-stepper" aria-label="Pasos de configuración">
+                <div class="wizard-progress"><div class="wizard-progress-fill" id="wizardProgress"></div></div>
+                <ol class="wizard-steps">
+                    <li><button type="button" class="wizard-step" data-goto="1"><span>01</span>Sesión</button></li>
+                    <li><button type="button" class="wizard-step" data-goto="2"><span>02</span>Equipamiento</button></li>
+                    <li><button type="button" class="wizard-step" data-goto="3"><span>03</span>Fatiga</button></li>
+                    <li><button type="button" class="wizard-step" data-goto="4"><span>04</span>Modalidad</button></li>
+                </ol>
+            </nav>
+
+
+            <form id="workoutForm" class="wizard-form" novalidate>
+
+
+                <!-- ==================================
+                     PASO 1. SESIÓN Y OBJETIVO
+                =================================== -->
+
+                <div class="setup-step form-card active" data-step="1"
+                     data-title="Tu sesión"
+                     data-subtitle="Define el tiempo, el objetivo y tu nivel.">
+
+                    <div class="card-heading">
+                        <span class="step-number">01</span>
+                        <div>
+                            <h3>Tiempo y objetivo</h3>
+                            <p>¿Cuánto tiempo tienes y qué quieres lograr?</p>
+                        </div>
+                    </div>
+
+                    <label for="availableTime">
+                        Tiempo disponible <span class="required">*</span>
+                    </label>
+
+                    <div class="input-with-unit">
+                        <input id="availableTime" type="number" min="1" max="240" value="30" inputmode="numeric" required>
+                        <span>MINUTOS</span>
+                    </div>
+
+                    <div class="time-presets" role="group" aria-label="Tiempos sugeridos">
+                        <button type="button" class="time-preset" data-minutes="15">15</button>
+                        <button type="button" class="time-preset" data-minutes="30">30</button>
+                        <button type="button" class="time-preset" data-minutes="45">45</button>
+                        <button type="button" class="time-preset" data-minutes="60">60</button>
+                    </div>
+
+                    <label for="objetivo">Objetivo de entrenamiento</label>
+
+                    <select id="objetivo" name="objetivo">
+                        <option value="hipertrofia">Hipertrofia muscular</option>
+                        <option value="fuerza">Fuerza</option>
+                        <option value="resistencia">Resistencia muscular</option>
+                        <option value="perdida_grasa">Pérdida de grasa</option>
+                        <option value="acondicionamiento">Acondicionamiento físico</option>
+                        <option value="movilidad">Movilidad y flexibilidad</option>
+                        <option value="calistenia">Calistenia</option>
+                    </select>
+
+                    <label for="nivel">Nivel de experiencia</label>
+
+                    <select id="nivel" name="nivel">
+                        <option value="principiante">Principiante</option>
+                        <option value="intermedio">Intermedio</option>
+                        <option value="avanzado">Avanzado</option>
+                    </select>
+
+                    <p class="field-hint">
+                        El objetivo define el beneficio de cada ejercicio y el nivel
+                        filtra los ejercicios que puedes realizar.
+                    </p>
+
+                </div>
+
+
+                <!-- ==================================
+                     PASO 2. EQUIPAMIENTO
+                =================================== -->
+
+                <div class="setup-step form-card" data-step="2"
+                     data-title="Equipamiento"
+                     data-subtitle="Selecciona lo que tienes disponible.">
+
+                    <div class="card-heading">
+                        <span class="step-number">02</span>
+                        <div>
+                            <h3>¿Con qué cuentas hoy?</h3>
+                            <p>Puedes no marcar nada: hay ejercicios con peso corporal.</p>
+                        </div>
+                    </div>
+
+                    <div class="equipment-option equipment-grid">
+
+                        <div class="equipment-card">
+                        <label class="check-row">
+                            <input type="checkbox" name="equipment" value="mancuernas">
+                            <span class="custom-check"></span>
+                            <span><strong>Mancuernas</strong><small>Pesos libres</small></span>
+                        </label>
+                        <div class="equipment-details" data-equipo="mancuernas" hidden>
+                            <label class="equipment-field" for="mancuernas-peso">
+                                <span>Peso por mancuerna</span>
+                                <span class="input-with-unit">
+                                    <input type="number" id="mancuernas-peso" data-medida="peso" data-unidad="kg" data-etiqueta="Peso por mancuerna" min="0.1" step="any" placeholder="5" disabled>
+                                    <span>kg</span>
+                                </span>
+                            </label>
+                        </div>
+                        </div>
+
+                        <div class="equipment-card">
+                        <label class="check-row">
+                            <input type="checkbox" name="equipment" value="bandas_elasticas">
+                            <span class="custom-check"></span>
+                            <span><strong>Bandas elásticas</strong><small>Bandas de resistencia</small></span>
+                        </label>
+                        <div class="equipment-details" data-equipo="bandas_elasticas" hidden>
+                            <label class="equipment-field" for="bandas_elasticas-resistencia">
+                                <span>Resistencia indicada por el fabricante</span>
+                                <span class="input-with-unit">
+                                    <input type="number" id="bandas_elasticas-resistencia" data-medida="resistencia" data-unidad="kgf" data-etiqueta="Resistencia indicada por el fabricante" min="0.1" step="any" placeholder="10" disabled>
+                                    <span>kgf</span>
+                                </span>
+                            </label>
+                            <label class="equipment-field" for="bandas_elasticas-longitud">
+                                <span>Longitud sin estirar</span>
+                                <span class="input-with-unit">
+                                    <input type="number" id="bandas_elasticas-longitud" data-medida="longitud" data-unidad="cm" data-etiqueta="Longitud sin estirar" min="0.1" step="any" placeholder="100" disabled>
+                                    <span>cm</span>
+                                </span>
+                            </label>
+                        </div>
+                        </div>
+
+                        <div class="equipment-card">
+                        <label class="check-row">
+                            <input type="checkbox" name="equipment" value="barra_dominadas">
+                            <span class="custom-check"></span>
+                            <span><strong>Barra de dominadas</strong><small>Barra fija</small></span>
+                        </label>
+                        <div class="equipment-details" data-equipo="barra_dominadas" hidden>
+                            <label class="equipment-field" for="barra_dominadas-altura">
+                                <span>Altura desde el suelo</span>
+                                <span class="input-with-unit">
+                                    <input type="number" id="barra_dominadas-altura" data-medida="altura" data-unidad="cm" data-etiqueta="Altura desde el suelo" min="0.1" step="any" placeholder="210" disabled>
+                                    <span>cm</span>
+                                </span>
+                            </label>
+                        </div>
+                        </div>
+
+                        <div class="equipment-card">
+                        <label class="check-row">
+                            <input type="checkbox" name="equipment" value="paralelas">
+                            <span class="custom-check"></span>
+                            <span><strong>Paralelas</strong><small>Entrenamiento de calistenia</small></span>
+                        </label>
+                        <div class="equipment-details" data-equipo="paralelas" hidden>
+                            <label class="equipment-field" for="paralelas-altura">
+                                <span>Altura desde el suelo</span>
+                                <span class="input-with-unit">
+                                    <input type="number" id="paralelas-altura" data-medida="altura" data-unidad="cm" data-etiqueta="Altura desde el suelo" min="0.1" step="any" placeholder="80" disabled>
+                                    <span>cm</span>
+                                </span>
+                            </label>
+                            <label class="equipment-field" for="paralelas-separacion">
+                                <span>Separación entre barras</span>
+                                <span class="input-with-unit">
+                                    <input type="number" id="paralelas-separacion" data-medida="separacion" data-unidad="cm" data-etiqueta="Separación entre barras" min="0.1" step="any" placeholder="50" disabled>
+                                    <span>cm</span>
+                                </span>
+                            </label>
+                        </div>
+                        </div>
+
+                        <div class="equipment-card">
+                        <label class="check-row">
+                            <input type="checkbox" name="equipment" value="anillas">
+                            <span class="custom-check"></span>
+                            <span><strong>Anillas</strong><small>Entrenamiento de suspensión</small></span>
+                        </label>
+                        <div class="equipment-details" data-equipo="anillas" hidden>
+                            <label class="equipment-field" for="anillas-altura">
+                                <span>Altura desde el suelo</span>
+                                <span class="input-with-unit">
+                                    <input type="number" id="anillas-altura" data-medida="altura" data-unidad="cm" data-etiqueta="Altura desde el suelo" min="0.1" step="any" placeholder="150" disabled>
+                                    <span>cm</span>
+                                </span>
+                            </label>
+                            <label class="equipment-field" for="anillas-separacion">
+                                <span>Separación entre anillas</span>
+                                <span class="input-with-unit">
+                                    <input type="number" id="anillas-separacion" data-medida="separacion" data-unidad="cm" data-etiqueta="Separación entre anillas" min="0.1" step="any" placeholder="50" disabled>
+                                    <span>cm</span>
+                                </span>
+                            </label>
+                        </div>
+                        </div>
+
+                        <div class="equipment-card">
+                        <label class="check-row">
+                            <input type="checkbox" name="equipment" value="banco">
+                            <span class="custom-check"></span>
+                            <span><strong>Banco</strong><small>Superficie de apoyo</small></span>
+                        </label>
+                        <div class="equipment-details" data-equipo="banco" hidden>
+                            <label class="equipment-field" for="banco-altura">
+                                <span>Altura de la superficie</span>
+                                <span class="input-with-unit">
+                                    <input type="number" id="banco-altura" data-medida="altura" data-unidad="cm" data-etiqueta="Altura de la superficie" min="0.1" step="any" placeholder="45" disabled>
+                                    <span>cm</span>
+                                </span>
+                            </label>
+                        </div>
+                        </div>
+
+                    </div>
+
+                    <p class="field-hint">
+                        Los datos de peso y medidas son opcionales. Ingresa solo los que conozcas. Los ejercicios con peso corporal no necesitan equipamiento adicional.
+                    </p>
+
+                </div>
+
+
+                <!-- ==================================
+                     PASO 3. FATIGA MUSCULAR
+                =================================== -->
+
+<div class="setup-step form-card" data-step="3"
+                     data-title="¿Cómo está tu cuerpo hoy?"
+                     data-subtitle="Marca cómo sientes cada músculo y adaptaremos la rutina.">
+
+                    <div class="card-heading">
+                        <span class="step-number">03</span>
+                        <div>
+                            <h3>Fatiga muscular</h3>
+                            <p>Así evitamos cargar músculos que todavía se están recuperando.</p>
+                        </div>
+                    </div>
+
+                    <!-- Qué significa cada nivel -->
+                    <ul class="fatigue-legend" aria-label="Qué significa cada nivel">
+                        <li class="lvl-0"><i></i><span><strong>Descansado</strong>Rutina normal</span></li>
+                        <li class="lvl-1"><i></i><span><strong>Algo cargado</strong>Un poco menos de trabajo</span></li>
+                        <li class="lvl-2"><i></i><span><strong>Cansado</strong>Bastante menos trabajo</span></li>
+                        <li class="lvl-3"><i></i><span><strong>Con dolor</strong>Hoy no lo entrenamos</span></li>
+                    </ul>
+
+                    <div class="fatigue-toolbar">
+                        <button type="button" class="btn btn-secondary" id="resetFatigueBtn">
+                            Estoy descansado
+                        </button>
+                        <span class="fatigue-toolbar-hint">Deja todos los músculos en "Descansado".</span>
+                    </div>
+
+                    <!-- Se genera desde js/app.js (sección 18) -->
+                    <div id="fatigueZones" class="fatigue-zones"></div>
+
+                    <!-- Valores numéricos que leen los algoritmos (0, 3, 6 o 9) -->
+                    <div hidden>
+                        <input type="hidden" id="fatigaPiernas" value="0">
+                        <input type="hidden" id="fatigaGluteos" value="0">
+                        <input type="hidden" id="fatigaPantorrillas" value="0">
+                        <input type="hidden" id="fatigaPecho" value="0">
+                        <input type="hidden" id="fatigaEspalda" value="0">
+                        <input type="hidden" id="fatigaHombros" value="0">
+                        <input type="hidden" id="fatigaBiceps" value="0">
+                        <input type="hidden" id="fatigaTriceps" value="0">
+                        <input type="hidden" id="fatigaAbdomen" value="0">
+                    </div>
+
+                    <div id="fatigueSummary" class="fatigue-summary" aria-live="polite"></div>
+
+                    <p class="field-hint fatigue-safety">
+                        "Con dolor" se refiere a las agujetas normales después de entrenar.
+                        Si sientes un dolor agudo, en una articulación o que no mejora con los días,
+                        consulta a un profesional de la salud antes de entrenar.
+                    </p>
+
+                </div>
+
+
+                                <!-- ==================================
+                     PASO 4. MODALIDAD DE ENTRENAMIENTO
+                =================================== -->
+
+                <div class="setup-step form-card" data-step="4"
+                     data-title="Tipo de entrenamiento"
+                     data-subtitle="Elige cómo quieres obtener tu rutina.">
+
+                    <div class="card-heading">
+                        <span class="step-number">04</span>
+                        <div>
+                            <h3>Modalidad</h3>
+                            <p>Revisa tu configuración y elige cómo armar tu rutina.</p>
+                        </div>
+                    </div>
+
+                    <!-- Resumen de los pasos anteriores -->
+                    <div id="resumenConfiguracion" class="config-summary"></div>
+
+                    <label for="modalidadEntrenamiento">Modalidad de entrenamiento</label>
+
+                    <select id="modalidadEntrenamiento" name="modalidad">
+                        <option value="personalizada">Crear mi rutina automáticamente</option>
+                        <option value="enfocada">Enfocarme en un músculo</option>
+                        <option value="predefinida">Catálogo de rutinas</option>
+                    </select>
+
+                    <p class="field-hint">
+                        Deja que FitOptimizer cree tu rutina, enfócate en un
+                        músculo específico o explora el catálogo.
+                    </p>
+
+                    <!-- ESTIRAMIENTO FINAL OPCIONAL -->
+                    <div class="equipment-option session-option">
+                        <label class="check-row">
+                            <input type="checkbox" id="incluirEstiramiento" checked>
+                            <span class="custom-check"></span>
+                            <span>
+                                <strong>Incluir estiramiento final</strong>
+                                <small>Opcional, al terminar la rutina.</small>
+                            </span>
+                        </label>
+                    </div>
+
+                    <p id="desgloseTiempo" class="session-breakdown" aria-live="polite"></p>
+
+                    <!-- ENFOQUE MUSCULAR -->
+                    <div class="form-group" id="grupoEnfoque" style="display:none;">
+
+                        <fieldset class="focus-fieldset">
+                            <legend>1. ¿Qué zona quieres trabajar?</legend>
+                            <div class="zone-options">
+                                <label class="zone-option">
+                                    <input type="radio" name="zonaEnfoque" value="superior">
+                                    <span><strong>Tren superior</strong><small>Pecho, espalda, hombros y brazos</small></span>
+                                </label>
+                                <label class="zone-option">
+                                    <input type="radio" name="zonaEnfoque" value="inferior">
+                                    <span><strong>Tren inferior</strong><small>Piernas, glúteos y pantorrillas</small></span>
+                                </label>
+                                <label class="zone-option">
+                                    <input type="radio" name="zonaEnfoque" value="core">
+                                    <span><strong>Core</strong><small>Abdomen y estabilidad</small></span>
+                                </label>
+                            </div>
+                        </fieldset>
+
+                        <fieldset class="focus-fieldset" id="grupoMusculos" hidden>
+                            <legend>2. ¿Qué músculo quieres priorizar?</legend>
+                            <div id="listaMusculos" class="muscle-options"></div>
+                        </fieldset>
+
+                        <p id="resumenEnfoque" class="session-breakdown" aria-live="polite"></p>
+
+                    </div>
+
+                    <!-- SELECTOR DE RUTINAS -->
+                    <div class="form-group" id="grupoRutinas" style="display:none;">
+                        <label for="rutinaSeleccionada">Selecciona una rutina</label>
+                        <select id="rutinaSeleccionada" name="rutinaSeleccionada">
+                            <option value="">Selecciona una rutina</option>
+                        </select>
+                        <p class="field-hint">
+                            El catálogo contiene 12 rutinas de distintos
+                            niveles y grupos musculares.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <p id="formError" class="form-error" role="alert"></p>
+
+
+                <!-- ==================================
+                     NAVEGACIÓN ENTRE PASOS
+                =================================== -->
+
+                <div class="wizard-nav">
+
+                    <button class="btn btn-secondary" type="button" id="prevStepBtn">
+                        ← Atrás
+                    </button>
+
+                    <span class="wizard-available" id="ejerciciosCompatibles" aria-live="polite"></span>
+
+                    <button class="btn btn-primary" type="button" id="nextStepBtn">
+                        Siguiente <span aria-hidden="true">→</span>
+                    </button>
+
+                    <button class="btn btn-primary" type="submit" id="submitBtn" hidden>
+                        Generar rutina <span aria-hidden="true">→</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- ==========================================
+             PREPARA TU CUERPO
+        =========================================== -->
+
+        <section id="warmupScreen" class="screen content-screen">
+
+            <div class="section-heading">
+
+                <button class="back-button" id="backFromWarmup" type="button" aria-label="Volver">
+                    ←
+                </button>
+
+                <div>
+                    <div class="eyebrow">CALENTAMIENTO / 02</div>
+                    <h2>Prepara tu cuerpo</h2>
+                    <p id="warmupSubtitle">Calentamiento dinámico antes de tu rutina.</p>
+                </div>
+
+            </div>
+
+            <div class="guide-layout">
+
+                <div class="guide-player" aria-live="polite">
+
+                    <span class="eyebrow" id="warmupPhase">FASE</span>
+
+                    <h3 id="warmupCurrent">—</h3>
+
+                    <p id="warmupCurrentDesc" class="guide-desc"></p>
+
+                    <div id="warmupClock" class="guide-clock">00:00</div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill guide-bar" id="warmupBar"></div>
+                    </div>
+
+                    <div class="guide-controls">
+                        <button class="btn btn-secondary" type="button" id="warmupReset" aria-label="Reiniciar">↺</button>
+                        <button class="btn btn-primary" type="button" id="warmupToggle">Iniciar ▶</button>
+                        <button class="btn btn-secondary" type="button" id="warmupNext">Siguiente ⏭</button>
+                    </div>
+
+                </div>
+
+                <div class="guide-list-card">
+
+                    <div class="result-section-title">
+                        <div>
+                            <span class="eyebrow">SECUENCIA</span>
+                            <h3>Calentamiento dinámico</h3>
+                        </div>
+                        <span id="warmupTotal" class="count-pill">0 MIN</span>
+                    </div>
+
+                    <ol id="warmupList" class="guide-list"></ol>
+
+                    <p class="guide-why"><strong>¿Por qué dinámico?</strong> El calentamiento con movimientos activos y de intensidad progresiva mejora el rendimiento. Los estiramientos estáticos largos (más de 60 s por músculo) justo antes de entrenar pueden reducir la fuerza, por eso los dejamos para el final.</p>
+
+                </div>
+
+            </div>
+
+            <div class="result-actions">
+                <button class="btn btn-secondary" type="button" id="skipWarmupBtn">
+                    Saltar calentamiento
+                </button>
+
+                <button class="btn btn-primary" type="button" id="toRoutineBtn">
+                    Ir a mi rutina →
+                </button>
+            </div>
+
+        </section>
+
+
+        <!-- ==========================================
+             RESULTADOS
+        =========================================== -->
+
+        <section id="resultScreen" class="screen content-screen">
+
+            <div class="section-heading result-heading">
+
+                <button
+                    class="back-button"
+                    id="backSetup"
+                    aria-label="Volver a configuración"
+                >
+                    ←
+                </button>
+
+                <div>
+
+                    <div class="eyebrow">PLAN DE ENTRENAMIENTO / 03</div>
+
+                    <h2>Tu rutina optimizada</h2>
+
+                    <p>
+                        Esta es la rutina seleccionada según tus condiciones.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RESUMEN -->
+
+            <div id="resultSummary" class="result-summary"></div>
+
+
+            <!-- INFORMACIÓN DE LA RUTINA -->
+
+            <div class="result-layout">
+
+
+                <div class="result-main">
+
+                    <div class="result-section-title">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                PLAN DE ENTRENAMIENTO
+                            </span>
+
+                            <h3 id="nombreRutinaResultado">
+                                Ejercicios seleccionados
+                            </h3>
+
+                        </div>
+
+                        <span id="exerciseCount" class="count-pill">
+                            0 EJERCICIOS
+                        </span>
+
+                    </div>
+
+
+                    <div id="modalidadResultado" class="field-hint"></div>
+
+                    <div id="objetivoResultado" class="field-hint"></div>
+
+
+                    <div id="exerciseList" class="exercise-list"></div>
+
+                    <div id="enfoqueDetalle" class="focus-detail" hidden></div>
+
+                </div>
+
+
+
+                <!-- PUNTAJE DE LA RUTINA -->
+
+                <aside class="result-aside">
+
+
+                    <div class="score-card">
+
+                        <span class="eyebrow">
+                            PUNTAJE DE TU RUTINA
+                        </span>
+
+                        <div id="fitnessScore" class="score-value">
+                            0
+                        </div>
+
+                        <p>
+                            Qué tan bien se ajusta a tu objetivo, tu tiempo y tu recuperación
+                        </p>
+
+                        <div class="score-divider"></div>
+
+                        <div id="constraintStatus" class="constraint-status"></div>
+
+                    </div>
+
+
+
+                </aside>
+
+            </div>
+
+
+
+            <!-- BOTONES DE RESULTADOS -->
+
+            <div class="result-actions">
+
+                <button
+                    class="btn btn-secondary"
+                    id="editBtn"
+                >
+                    ← Modificar parámetros
+                </button>
+
+                <button class="btn btn-primary" type="button" id="toStretchBtn">
+                    Estiramiento final →
+                </button>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- ==========================================
+             ESTIRAMIENTO FINAL
+        =========================================== -->
+
+        <section id="stretchScreen" class="screen content-screen">
+
+            <div class="section-heading">
+
+                <button class="back-button" id="backFromStretch" type="button" aria-label="Volver">
+                    ←
+                </button>
+
+                <div>
+                    <div class="eyebrow">ESTIRAMIENTO / 04</div>
+                    <h2>Estiramiento final</h2>
+                    <p id="stretchSubtitle">Estiramientos suaves de los músculos que trabajaste.</p>
+                </div>
+
+            </div>
+
+            <div class="guide-layout">
+
+                <div class="guide-player" aria-live="polite">
+
+                    <span class="eyebrow" id="stretchPhase">FASE</span>
+
+                    <h3 id="stretchCurrent">—</h3>
+
+                    <p id="stretchCurrentDesc" class="guide-desc"></p>
+
+                    <div id="stretchClock" class="guide-clock">00:00</div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill guide-bar" id="stretchBar"></div>
+                    </div>
+
+                    <div class="guide-controls">
+                        <button class="btn btn-secondary" type="button" id="stretchReset" aria-label="Reiniciar">↺</button>
+                        <button class="btn btn-primary" type="button" id="stretchToggle">Iniciar ▶</button>
+                        <button class="btn btn-secondary" type="button" id="stretchNext">Siguiente ⏭</button>
+                    </div>
+
+                </div>
+
+                <div class="guide-list-card">
+
+                    <div class="result-section-title">
+                        <div>
+                            <span class="eyebrow">SECUENCIA</span>
+                            <h3>Vuelta a la calma</h3>
+                        </div>
+                        <span id="stretchTotal" class="count-pill">0 MIN</span>
+                    </div>
+
+                    <ol id="stretchList" class="guide-list"></ol>
+
+                    <p class="guide-why"><strong>Opcional.</strong> Estirar después de entrenar no evita el dolor muscular del día siguiente, pero hacerlo con regularidad mejora la flexibilidad. Estira hasta sentir tensión, nunca dolor.</p>
+
+                </div>
+
+            </div>
+
+            <div class="result-actions">
+                <button class="btn btn-secondary" type="button" id="backToRoutineBtn">
+                    ← Volver a la rutina
+                </button>
+
+                <button class="btn btn-primary" type="button" id="finishSessionBtn">
+                    Finalizar sesión ✓
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ==========================================
+         PIE DE PÁGINA
+    =========================================== -->
+
+    <footer class="app-footer">
+
+        <span>FITOPTIMIZER</span>
+
+        <span>PROTOTIPO ACADÉMICO · LABORATORIO 9</span>
+
+    </footer>
+
+</div>
+
+
+<!-- ==========================================
+     ARCHIVOS JAVASCRIPT
+=========================================== -->
+
+<script src="js/ejercicios.js"></script>
+<script src="js/dosificacion.js"></script>
+<script src="js/algoritmo.js"></script>
+<script src="js/enfoque.js"></script>
+<script src="js/hill-climbing.js"></script>
+<script src="js/calentamiento.js"></script>
+<script src="js/iconos.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
